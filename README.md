@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <a href="#versions"><strong>Installation</strong></a> ·
-  <a href="#cadence">Le moteur Cadence</a> ·
-  <a href="#mesures">Mesures en français</a> ·
+  <a href="#versions"><strong>Téléchargement</strong></a> ·
+  <a href="#cadence">Cadence V1</a> ·
+  <a href="#mesures">Comparatif en français</a> ·
   <a href="#confidentialite">Confidentialité</a>
 </p>
 
@@ -21,18 +21,20 @@ Placez le curseur dans un message, une note ou un document. Maintenez votre racc
 
 <a id="versions"></a>
 
-## Télécharger pour Windows x64
+## Téléchargement
 
 <p align="center">
-  <a href="https://github.com/Soflutionltd/DicteeLocale/releases/download/v0.10.5-beta.1/DicteeLocale_0.10.5_x64-setup.exe"><img src="https://img.shields.io/badge/%E2%86%93%20Installer%20sur%20Windows-EXE%20%C2%B7%2017%2C28%20Mo-5546E8?style=for-the-badge&amp;labelColor=382BB7" alt="Télécharger pour Windows x64, EXE, 17,28 Mo"></a>
-  <a href="https://github.com/Soflutionltd/DicteeLocale/releases/download/v0.10.5-beta.1/DicteeLocale_0.10.5_x64_en-US.msi"><img src="https://img.shields.io/badge/%E2%86%93%20Administration-MSI%20%C2%B7%2033%2C10%20Mo-40415C?style=for-the-badge&amp;labelColor=202239" alt="Télécharger pour un déploiement administré, MSI, 33,10 Mo"></a>
+  <a href="https://github.com/Soflutionltd/DicteeLocale/releases/download/v0.10.7-beta.1/DicteeLocale-0.10.7-universal.zip"><img src="docs/brand/mac.svg" width="312" alt="Télécharger DicteeLocale pour Mac, Apple Silicon et Intel (ZIP)"></a>
+  <a href="https://github.com/Soflutionltd/DicteeLocale/releases/download/v0.10.5-beta.1/DicteeLocale_0.10.5_x64-setup.exe"><img src="docs/brand/windows.svg" width="312" alt="Télécharger DicteeLocale pour Windows x64 (EXE)"></a>
 </p>
 
-**Bêta 0.10.5 non signée.** Windows peut signaler un éditeur inconnu ou bloquer le lancement. [Notes de version et empreintes SHA-256](https://github.com/Soflutionltd/DicteeLocale/releases/tag/v0.10.5-beta.1).
+**Mac** · [Bêta 0.10.7](https://github.com/Soflutionltd/DicteeLocale/releases/tag/v0.10.7-beta.1) signée par Soflution et notarisée par Apple. Décompressez le ZIP et glissez DicteeLocale dans Applications. Le même fichier fonctionne sur les Mac à puce Apple et les Mac Intel.
 
-Choisissez **l’EXE** pour une installation classique. Le MSI est une alternative pour les postes administrés. Au premier lancement, autorisez le micro, sélectionnez votre langue et téléchargez le modèle (2,35 Go). Essayez votre raccourci dans la zone de démonstration.
+**Windows** · [Bêta 0.10.5](https://github.com/Soflutionltd/DicteeLocale/releases/tag/v0.10.5-beta.1) non signée. Windows peut signaler un éditeur inconnu ou bloquer le lancement. Le bouton télécharge l’EXE. [MSI pour les postes administrés](https://github.com/Soflutionltd/DicteeLocale/releases/download/v0.10.5-beta.1/DicteeLocale_0.10.5_x64_en-US.msi).
 
-Les mises à jour de cette bêta sont manuelles. Le compteur additionne les téléchargements de fichiers, pas les utilisateurs uniques. La version macOS pour Apple Silicon reste en test privé.
+Au premier lancement, autorisez le micro, sélectionnez votre langue et téléchargez le modèle (2,35 Go). Sur Mac, autorisez aussi l’accessibilité pour insérer le texte dans vos applications.
+
+Les mises à jour sont manuelles. Les notes de version indiquent les empreintes SHA-256. Le compteur additionne les téléchargements, pas les utilisateurs uniques.
 
 <p align="center">
   <img src="docs/brand/accueil.png" width="720" alt="Accueil sur Mac avec des exemples fictifs de dictées et de statistiques hebdomadaires.">
@@ -48,33 +50,45 @@ Les mises à jour de cette bêta sont manuelles. Le compteur additionne les tél
 
 <a id="cadence"></a>
 
-## Cadence
+## Cadence V1
 
-Cadence est notre moteur de dictée. Il associe la détection de la voix, la reconnaissance locale et vos règles de rédaction. Le traitement audio repose sur **Rust**. L’application utilise **Tauri 2, React et TypeScript**.
+**Cadence V1** est le moteur de dictée de DicteeLocale. Il détecte la voix, transcrit sur votre ordinateur et applique vos corrections avant d’insérer le texte au curseur.
 
-La reconnaissance s’appuie sur les poids de [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), un modèle de 2 milliards de paramètres au [format GGUF Q8_0](https://huggingface.co/handy-computer/cohere-transcribe-2.0). Le calcul utilise transcribe.cpp avec Metal sur Apple Silicon et Vulkan sur les PC compatibles.
+En français, Cadence conserve davantage de silence autour des pauses. Sur Mac, il peut relier deux dictées successives au même endroit par une espace, une virgule ou un point. Pour la dictée de texte, il évite de calculer les horodatages de chaque mot.
 
-Nous avons adapté la chaîne de dictée, sans réentraîner le modèle. Le mode texte évite de calculer les horodatages inutiles. En français, la capture conserve davantage de silence autour des pauses. Sur Mac, deux dictées successives au même endroit peuvent être reliées par une espace, une virgule ou un point.
+Le traitement audio repose sur **Rust** et transcribe.cpp. Le calcul utilise Metal sur les Mac à puce Apple, le processeur sur les Mac Intel et Vulkan sur les PC compatibles. L’application utilise **Tauri 2, React et TypeScript**.
 
 <a id="mesures"></a>
 
-## Mesures en français
+## Comparatif en français
 
-**676 extraits, 17 854 mots de référence.** Nous avons transcrit deux fois chaque extrait du corpus [FLEURS français de Google](https://huggingface.co/datasets/google/fleurs) sur un MacBook M2 Max avec Metal, sans réécriture par IA. Le taux d’erreur compte les mots ajoutés, omis ou remplacés. Plus il est bas, mieux c’est.
+**Cadence V1 a réduit le temps de calcul médian de 5,4 % sans changer le texte.** Sur 96 extraits traités dans les deux modes, la médiane passe de **203,1 ms** avec les horodatages automatiques de Cohere Transcribe 2 Q8 à **192,1 ms** en mode texte. Cadence termine plus tôt dans 82 cas sur 96.
+
+### Précision et taille
+
+Nous avons transcrit deux fois **676 extraits, soit 17 854 mots** du corpus [FLEURS français de Google](https://huggingface.co/datasets/google/fleurs) sur un MacBook M2 Max avec Metal. Le taux d’erreur compte les mots ajoutés, omis ou remplacés. Plus il est bas, mieux c’est.
 
 | Configuration                    | Taille du modèle | Erreurs de mots | Taux d’erreur |
 | :------------------------------- | ---------------: | --------------: | ------------: |
-| **Cadence · Cohere 2 Q8_0**      |      **2,35 Go** |         **583** |   **3,265 %** |
+| **Cadence V1**                   |      **2,35 Go** |         **583** |   **3,265 %** |
+| [Cohere Transcribe 2 Q8][cohere] |          2,35 Go |             583 |       3,265 % |
 | Cohere 2 Q4_K_M                  |          1,40 Go |             579 |       3,243 % |
 | [Parakeet Ultra Q8_0][parakeet]  |          0,74 Go |             871 |       4,878 % |
 | Cohere 2 Nano Q8_0               |          0,53 Go |             887 |       4,968 % |
 | [Canary 180M Flash Q8_0][canary] |          0,22 Go |           1 733 |       9,707 % |
 
-**Précision et taille.** Sur cet échantillon, notre configuration produit 288 erreurs de moins que Parakeet Ultra, pour un modèle environ 3,2 fois plus lourd. Cohere Q4 fait quatre erreurs de moins que Q8. Cet écart ne suffit pas à départager les deux variantes pour tous les usages.
+**Cadence V1 et Cohere Q8** ont produit les mêmes 676 textes, ponctuation et majuscules comprises. Les deux lignes utilisent les mêmes poids : la première mesure notre mode texte, la seconde la configuration de référence avant optimisation. Le test sur fichiers ne mesure ni les pauses au micro, ni les corrections personnelles, ni le collage.
 
-**Vitesse.** Sur un essai séparé de 96 paires d’extraits, Parakeet Ultra est plus rapide en médiane (119 ms contre 191 ms). Au 95ᵉ percentile, l’avantage s’inverse (410 ms contre 291 ms). Ces mesures portent sur le calcul seul, modèle chargé, sans micro ni insertion de texte. Elles ne prédisent pas les performances sous Windows.
+**Parakeet Ultra** produit 288 erreurs de plus, mais son modèle est environ 3,2 fois plus léger. Sur un essai séparé de 96 paires, Parakeet est plus rapide en médiane (119 ms contre 191 ms pour Cadence). Au 95ᵉ percentile, l’avantage s’inverse (410 ms contre 291 ms).
 
-Tests des 11 et 12 décembre 2026. La version 0.10.5 a reproduit les 583 erreurs de la configuration Q8 sur deux passages identiques, sans échec de transcription. Un échec de Canary est compté comme une transcription vide. Les tailles indiquent le poids des fichiers, pas la mémoire vive ni la taille de l’application. Nous n’avons pas de mesure comparable pour Wispr Flow.
+<details>
+<summary>Protocole et limites des mesures</summary>
+
+Tests des 11 et 12 décembre 2026, en français, sans réécriture par IA. Les tailles correspondent aux poids téléchargés, pas à l’application ni à la mémoire vive. Le taux d’erreur est calculé sur l’ensemble des mots après normalisation de la casse, des espaces, des apostrophes et de la ponctuation. L’unique échec de Canary est compté comme une transcription vide.
+
+La mesure des horodatages utilise un extrait sur sept, après échauffement, modèle chargé, en alternant l’ordre de passage. Une compilation était en cours pendant une partie du test. Le gain observé ne prédit ni le délai total jusqu’au curseur ni les performances d’un autre ordinateur. Nous n’avons pas de mesure comparable pour Wispr Flow.
+
+</details>
 
 <a id="confidentialite"></a>
 
@@ -86,7 +100,8 @@ La reconnaissance et vos corrections personnelles restent sur votre ordinateur. 
 
 DicteeLocale est une adaptation indépendante de [Handy](https://github.com/cjpais/Handy) de CJ Pais, sous [licence MIT](LICENSE). Ce dépôt est consacré à la présentation et à la distribution de DicteeLocale. Il ne contient pas le code source de l’application.
 
-[Cohere Transcribe 2 · Apache 2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) · [FLEURS · CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Cadence V1 utilise les poids de reconnaissance de [Cohere Transcribe 2][cohere] (Apache 2.0), au [format GGUF Q8_0](https://huggingface.co/handy-computer/cohere-transcribe-2.0-gguf), sans réentraînement. Corpus de mesure : [FLEURS · CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+[cohere]: https://huggingface.co/CohereLabs/cohere-transcribe-2.0
 [parakeet]: https://huggingface.co/moondream/parakeet-ultra
 [canary]: https://huggingface.co/nvidia/canary-180m-flash
