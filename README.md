@@ -3,7 +3,7 @@
   <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0"><img alt="Poids : Apache 2.0" src="https://img.shields.io/badge/Poids-Apache%202.0-5242de?style=flat-square"></a>
   <a href="https://rust-lang.org/fr/"><img alt="Rust" src="https://img.shields.io/badge/Rust-202239?style=flat-square&amp;logo=rust"></a>
   <a href="https://v2.tauri.app/"><img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-202239?style=flat-square&amp;logo=tauri"></a>
-  <a href="https://github.com/Soflutionltd/DicteeLocale/releases"><img alt="0 téléchargement au 12 décembre 2026" src="https://img.shields.io/badge/T%C3%A9l%C3%A9chargements%20au%2012.12.2026-0-117562?style=flat-square"></a>
+  <a href="https://github.com/Soflutionltd/DicteeLocale/releases"><img alt="Téléchargements cumulés des installateurs sur GitHub" src="https://img.shields.io/github/downloads/Soflutionltd/DicteeLocale/total?label=T%C3%A9l%C3%A9chargements&amp;style=flat-square&amp;color=137862"></a>
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="#versions"><strong>Disponibilité</strong></a> ·
+  <a href="#versions"><strong>Installation</strong></a> ·
   <a href="#cadence">Le moteur Cadence</a> ·
   <a href="#mesures">Mesures en français</a> ·
   <a href="#confidentialite">Confidentialité</a>
@@ -21,9 +21,18 @@ Placez le curseur dans un message, une note ou un document. Maintenez votre racc
 
 <a id="versions"></a>
 
-## Disponibilité
+## Télécharger pour Windows x64
 
-**Version de test 0.10.5.** Windows x64 et macOS sur Apple Silicon sont en test privé. Aucun installateur public n’est encore disponible. Le modèle de reconnaissance (2,35 Go) se télécharge séparément au premier lancement.
+<p align="center">
+  <a href="https://github.com/Soflutionltd/DicteeLocale/releases/download/v0.10.5-beta.1/DicteeLocale_0.10.5_x64-setup.exe"><img src="https://img.shields.io/badge/%E2%86%93%20Installer%20sur%20Windows-EXE%20%C2%B7%2017%2C28%20Mo-5546E8?style=for-the-badge&amp;labelColor=382BB7" alt="Télécharger pour Windows x64, EXE, 17,28 Mo"></a>
+  <a href="https://github.com/Soflutionltd/DicteeLocale/releases/download/v0.10.5-beta.1/DicteeLocale_0.10.5_x64_en-US.msi"><img src="https://img.shields.io/badge/%E2%86%93%20Administration-MSI%20%C2%B7%2033%2C10%20Mo-40415C?style=for-the-badge&amp;labelColor=202239" alt="Télécharger pour un déploiement administré, MSI, 33,10 Mo"></a>
+</p>
+
+**Bêta 0.10.5 non signée.** Windows peut signaler un éditeur inconnu ou bloquer le lancement. [Notes de version et empreintes SHA-256](https://github.com/Soflutionltd/DicteeLocale/releases/tag/v0.10.5-beta.1).
+
+Choisissez **l’EXE** pour une installation classique. Le MSI est une alternative pour les postes administrés. Au premier lancement, autorisez le micro, sélectionnez votre langue et téléchargez le modèle (2,35 Go). Essayez votre raccourci dans la zone de démonstration.
+
+Les mises à jour de cette bêta sont manuelles. Le compteur additionne les téléchargements de fichiers, pas les utilisateurs uniques. La version macOS pour Apple Silicon reste en test privé.
 
 <p align="center">
   <img src="docs/brand/accueil.png" width="720" alt="Accueil sur Mac avec des exemples fictifs de dictées et de statistiques hebdomadaires.">
