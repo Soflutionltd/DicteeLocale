@@ -68,14 +68,17 @@ Le traitement audio repose sur **Rust** et transcribe.cpp. Le calcul utilise Met
 
 Nous avons transcrit deux fois **676 extraits, soit 17 854 mots** du corpus [FLEURS français de Google](https://huggingface.co/datasets/google/fleurs) sur un MacBook M2 Max avec Metal. Le taux d’erreur compte les mots ajoutés, omis ou remplacés. Plus il est bas, mieux c’est.
 
-| Configuration                    | Taille du modèle | Erreurs de mots | Taux d’erreur |
-| :------------------------------- | ---------------: | --------------: | ------------: |
-| **Cadence V1**                   |      **2,35 Go** |         **583** |   **3,265 %** |
-| [Cohere Transcribe 2 Q8][cohere] |          2,35 Go |             583 |       3,265 % |
-| Cohere 2 Q4_K_M                  |          1,40 Go |             579 |       3,243 % |
-| [Parakeet Ultra Q8_0][parakeet]  |          0,74 Go |             871 |       4,878 % |
-| Cohere 2 Nano Q8_0               |          0,53 Go |             887 |       4,968 % |
-| [Canary 180M Flash Q8_0][canary] |          0,22 Go |           1 733 |       9,707 % |
+| Configuration                        | Taille du modèle | Erreurs de mots | Taux d’erreur |
+| :----------------------------------- | ---------------: | --------------: | ------------: |
+| **Cadence V1**                       |      **2,35 Go** |         **583** |   **3,265 %** |
+| [Cohere Transcribe 2 Q8][cohere]     |          2,35 Go |             583 |       3,265 % |
+| [Whisper Large V3 Turbo Q8][whisper] |           886 Mo |           1 019 |       5,707 % |
+| Cohere 2 Q4_K_M                      |          1,40 Go |             579 |       3,243 % |
+| [Parakeet Ultra Q8_0][parakeet]      |          0,74 Go |             871 |       4,878 % |
+| Cohere 2 Nano Q8_0                   |          0,53 Go |             887 |       4,968 % |
+| [Canary 180M Flash Q8_0][canary]     |          0,22 Go |           1 733 |       9,707 % |
+
+**Face à Whisper Large V3 Turbo**, Cadence V1 fait 436 erreurs de moins sur ce corpus français, soit **42,8 % de moins**. En contrepartie, son modèle est **2,65 fois plus lourd**. Les deux passages de Whisper ont produit les mêmes textes, sans échec.
 
 **Cadence V1 et Cohere Q8** ont produit les mêmes 676 textes, ponctuation et majuscules comprises. Les deux lignes utilisent les mêmes poids : la première mesure notre mode texte, la seconde la configuration de référence avant optimisation. Le test sur fichiers ne mesure ni les pauses au micro, ni les corrections personnelles, ni le collage.
 
@@ -86,7 +89,9 @@ Nous avons transcrit deux fois **676 extraits, soit 17 854 mots** du corpus [FLE
 
 Tests des 11 et 12 décembre 2026, en français, sans réécriture par IA. Les tailles correspondent aux poids téléchargés, pas à l’application ni à la mémoire vive. Le taux d’erreur est calculé sur l’ensemble des mots après normalisation de la casse, des espaces, des apostrophes et de la ponctuation. L’unique échec de Canary est compté comme une transcription vide.
 
-La mesure des horodatages utilise un extrait sur sept, après échauffement, modèle chargé, en alternant l’ordre de passage. Une compilation était en cours pendant une partie du test. Le gain observé ne prédit ni le délai total jusqu’au curseur ni les performances d’un autre ordinateur. Nous n’avons pas de mesure comparable pour Wispr Flow.
+Pour isoler le coût des horodatages, nous avons traité un extrait sur sept après échauffement, modèle chargé, en alternant l’ordre de passage. Une compilation était en cours pendant une partie du test. Le gain observé ne prédit ni le délai total jusqu’au curseur ni les performances d’un autre ordinateur.
+
+Le test de [Whisper Turbo en GGUF Q8_0](https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf/tree/18ada752005f5fddef499256f9a458d0b37a203a) s’est déroulé séparément, hors ligne, sur les mêmes fichiers dans le même ordre. Les conditions de charge différaient : nous ne comparons donc pas sa vitesse à celle de Cadence. Nous n’avons pas de mesure comparable pour Wispr Flow.
 
 </details>
 
@@ -103,5 +108,6 @@ DicteeLocale est une adaptation indépendante de [Handy](https://github.com/cjpa
 Cadence V1 utilise les poids de reconnaissance de [Cohere Transcribe 2][cohere] (Apache 2.0), au [format GGUF Q8_0](https://huggingface.co/handy-computer/cohere-transcribe-2.0-gguf), sans réentraînement. Corpus de mesure : [FLEURS · CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 [cohere]: https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+[whisper]: https://huggingface.co/openai/whisper-large-v3-turbo
 [parakeet]: https://huggingface.co/moondream/parakeet-ultra
 [canary]: https://huggingface.co/nvidia/canary-180m-flash
