@@ -111,3 +111,17 @@ Cadence V1 utilise les poids de reconnaissance de [Cohere Transcribe 2][cohere] 
 [whisper]: https://huggingface.co/openai/whisper-large-v3-turbo
 [parakeet]: https://huggingface.co/moondream/parakeet-ultra
 [canary]: https://huggingface.co/nvidia/canary-180m-flash
+
+---
+
+<div align="center">
+
+<a href="https://soflution.com/"><img src="docs/brand/soflution-logo.png" width="54" alt="Soflution"></a>
+
+### Made with ❤️ by [Soflution](https://soflution.com/)
+
+Want to help? [Report a bug](https://github.com/Soflutionltd/DicteeLocale/issues) with a fictional example, suggest a feature or share DicteeLocale with someone who wants to dictate offline.
+
+[Soflution on GitHub](https://github.com/Soflutionltd) &nbsp; · &nbsp; [@Soflutionltd on X](https://x.com/Soflutionltd) &nbsp; · &nbsp; [Website](https://soflution.com/) &nbsp; · &nbsp; [Back to downloads](#versions)
+
+</div>
