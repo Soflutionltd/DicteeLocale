@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="428" viewBox="0 0 1280 428" role="img" aria-labelledby="title desc">
+  <title id="title">DicteeLocale</title>
+  <desc id="desc">Une onde sonore violette se transforme en texte. La reconnaissance vocale fonctionne sur votre ordinateur.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0d1125"/>
+      <stop offset="1" stop-color="#19183a"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#5743e4" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#4635df" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#9c96ff"/>
+      <stop offset=".44" stop-color="#6457ff"/>
+      <stop offset="1" stop-color="#4830df"/>
+    </linearGradient>
+    <linearGradient id="voice">
+      <stop stop-color="#a197ff" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#bdb5ff"/>
+      <stop offset=".68" stop-color="#9378ff"/>
+      <stop offset="1" stop-color="#72dcf0" stop-opacity=".3"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#e4dcff" opacity=".14"/>
+    </pattern>
+    <clipPath id="edge"><rect width="1280" height="428" rx="32"/></clipPath>
+    <path id="wave" d="M0 0 C65 0 78 -6 120 0 S191 62 239 -4 S294 -146 349 -2 S403 110 448 5 S483 -56 528 -6 S595 5 658 0"/>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1280" height="428" fill="url(#night)"/>
+    <ellipse cx="984" cy="158" rx="507" ry="387" fill="url(#bloom)"/>
+    <rect x="660" width="640" height="428" fill="url(#dots)"/>
+    <g transform="translate(659 190)" fill="none" stroke="url(#voice)" stroke-width="2.1">
+      <use href="#wave" transform="scale(1 1.7)" opacity=".3"/>
+      <use href="#wave" transform="scale(1 1.52)" opacity=".4"/>
+      <use href="#wave" transform="scale(1 1.34)" opacity=".56"/>
+      <use href="#wave" transform="scale(1 1.16)" opacity=".72"/>
+      <use href="#wave" opacity="1"/>
+      <use href="#wave" transform="scale(1 .8)" opacity=".8"/>
+      <use href="#wave" transform="scale(1 .62)" opacity=".58"/>
+      <use href="#wave" transform="scale(1 .44)" opacity=".45"/>
+      <use href="#wave" transform="scale(1 .26)" opacity=".3"/>
+      <use href="#wave" transform="scale(1 -.2)" opacity=".28"/>
+      <use href="#wave" transform="scale(1 -.4)" opacity=".36"/>
+      <use href="#wave" transform="scale(1 -.6)" opacity=".45"/>
+      <use href="#wave" transform="scale(1 -.8)" opacity=".56"/>
+      <use href="#wave" transform="scale(1 -1)" opacity=".8"/>
+      <use href="#wave" transform="scale(1 -1.2)" opacity=".45"/>
+    </g>
+    <g transform="translate(72 68)">
+      <rect x="0" y="5" width="90" height="90" rx="25" fill="#070926" opacity=".6"/>
+      <rect x=".5" y=".5" width="89" height="89" rx="25" fill="url(#mark)" stroke="#c7c3ff" stroke-opacity=".6"/>
+      <path d="M18 40v10m9-20v30m9-23v16m9-33v50m9-40v30m9-25v20m9-14v8" fill="none" stroke="white" stroke-width="5.4" stroke-linecap="round"/>
+    </g>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+      <text x="185" y="128" fill="#fff" font-size="52" font-weight="700" letter-spacing="-2">DicteeLocale</text>
+      <text x="68" y="253" fill="white" font-size="63" font-weight="700" letter-spacing="-2.4">Votre voix, en texte.</text>
+      <text x="71" y="310" fill="#c0c5df" font-size="30" letter-spacing="-.65">Directement sur votre ordinateur.</text>
+      <g transform="translate(74 365)">
+        <circle cx="6" r="6" fill="#72e4c3"/>
+        <text x="24" y="6" font-size="17" fill="#c9d0ed" font-weight="600" letter-spacing="2.2">MACOS  ·  WINDOWS  /  RUST + TAURI</text>
+      </g>
+      <g transform="translate(818 285)">
+        <rect width="375" height="74" rx="22" fill="#080a21" opacity=".32"/>
+        <rect y="-6" width="375" height="74" rx="22" fill="#f3f2ff"/>
+        <path d="M29 26v10m8-18v26m8-22v18m8-13v8" stroke="#5847eb" stroke-width="4" stroke-linecap="round"/>
+        <text x="76" y="40" fill="#161733" font-size="26" letter-spacing="-.6">On se voit demain ?</text>
+        <rect x="327" y="15" width="2.8" height="32" rx="1.4" fill="#5744ef"/>
+      </g>
+    </g>
+  </g>
+</svg>
